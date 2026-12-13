@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Good Goods — a fresh edit of useful, beautiful things from independent Nigerian makers.">
+  <title>Good Goods — Find your good thing</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span>GOOD THINGS, FOUND HERE.</span><span>Thoughtful finds from Nigeria <i aria-hidden="true">✳</i></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Good Goods home"><span class="brand-symbol">g</span><span>good<span class="brand-light">goods</span></span><sup>®</sup></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop all</a>
+      <a href="#shop" data-category-link="Home">Home things</a>
+      <a href="#shop" data-category-link="Wear">Wear</a>
+      <a href="#shop" data-category-link="Tech">Tech &amp; play</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-control">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="product-search" type="search" placeholder="Find your thing" aria-label="Search products">
+      </label>
+      <button class="icon-button profile-shortcut" type="button" data-view="me" aria-label="Open your account">☺</button>
+      <button class="bag-button" type="button" data-open-bag aria-label="Open bag">Bag <span id="header-cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div id="shop-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark">✳</span> YOUR EVERYDAY, A LITTLE BETTER</p>
+          <h1 id="hero-title">A good find<br>changes <em>everything.</em></h1>
+          <p class="hero-description">Meet the useful, the lovely and the “where did you get that?” — all in one happy little market.</p>
+          <a class="hero-cta" href="#shop">Find your good thing <span aria-hidden="true">↗</span></a>
+          <div class="hero-footnote"><span class="hero-dot"></span> Small brands. Big main-character energy.</div>
+        </div>
+        <div class="hero-art" aria-label="Featured home and lifestyle products">
+          <div class="art-caption"><span>THE GOOD EDIT</span><span>NO. 08 / LAGOS</span></div>
+          <img class="hero-image hero-image-main" src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Sunlit modern living room with a sculptural chair" fetchpriority="high">
+          <img class="hero-image hero-image-inset" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&amp;fit=crop&amp;w=480&amp;q=85" alt="A small vase and home accessories">
+          <span class="art-sticker">GOOD<br>CHOICE<br><b>✳</b></span>
+          <div class="art-product-note"><span>01 — HOME</span><strong>Make room<br>for good things.</strong></div>
+        </div>
+        <div class="hero-index"><strong>01</strong><span> / THE GOOD EDIT</span></div>
+      </section>
+
+      <section class="category-section" aria-label="Shop by category">
+        <div class="category-intro"><span class="section-kicker">A MARKET WITH A POINT OF VIEW</span><h2>What are we<br>in the mood for?</h2></div>
+        <div class="category-list">
+          <button class="category-card category-home" type="button" data-category="Home"><span class="category-number">01 / SETTLE IN</span><span class="category-title">Home things <b>↗</b></span></button>
+          <button class="category-card category-wear" type="button" data-category="Wear"><span class="category-number">02 / GET DRESSED</span><span class="category-title">Wear <b>↗</b></span></button>
+          <button class="category-card category-tech" type="button" data-category="Tech"><span class="category-number">03 / LITTLE UPGRADES</span><span class="category-title">Tech &amp; play <b>↗</b></span></button>
+          <button class="category-card category-all" type="button" data-category="all"><span class="category-number">04 / THE WHOLE LOT</span><span class="category-title">Everything <b>↗</b></span></button>
+        </div>
+      </section>
+
+      <section class="product-section" id="shop" aria-labelledby="products-heading">
+        <div class="product-heading">
+          <div><p class="section-kicker">GOOD THINGS, RIGHT NOW</p><h2 id="products-heading">The good shelf<span>.</span></h2></div>
+          <label class="sort-control">Sort by <select id="sort-products" aria-label="Sort products"><option value="featured">Our favourites</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+        </div>
+        <div class="product-toolbar">
+          <div class="filter-list" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-chip is-active" data-filter="all">Everything <span id="all-count"></span></button>
+            <button type="button" class="filter-chip" data-filter="Home">Home</button>
+            <button type="button" class="filter-chip" data-filter="Wear">Wear</button>
+            <button type="button" class="filter-chip" data-filter="Tech">Tech &amp; play</button>
+          </div>
+          <p class="items-count" id="items-count" aria-live="polite"></p>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span>✳</span><h3>No finds just yet.</h3><p>Try another search or have a look at everything.</p><button class="text-button" type="button" data-reset-filters>Show me everything ↗</button></div>
+      </section>
+
+      <section class="note-banner">
+        <span class="note-sun">✳</span><div><p class="section-kicker">A LITTLE LOVE GOES A LONG WAY</p><h2>Good finds. <em>Good people.</em><br>Good things in your day.</h2></div><a href="#shop">Meet the makers <span>↗</span></a>
+      </section>
+    </div>
+
+    <section class="me-view" id="me-view" hidden aria-labelledby="me-heading">
+      <div class="me-topline"><span class="section-kicker">YOUR LITTLE CORNER OF GOOD</span><span class="guest-badge"><i></i> BROWSING AS A GUEST</span></div>
+      <div class="me-intro"><div class="guest-avatar">g<span>✳</span></div><div><p class="section-kicker">HELLO THERE</p><h1 id="me-heading">Your good space.</h1><p>No account needed. Your saved finds and bag are right here while you browse.</p></div></div>
+      <div class="me-stats">
+        <button type="button" data-view="saved"><span>YOUR SAVED FINDS</span><strong id="me-saved-count">00</strong><i>Things you liked ↗</i></button>
+        <button type="button" data-open-bag><span>YOUR BAG</span><strong id="me-cart-count">00</strong><i>Little joys, in progress ↗</i></button>
+        <div><span>YOUR ORDERS</span><strong>00</strong><i>Nothing to track yet</i></div>
+      </div>
+      <div class="me-links"><div><p class="section-kicker">GOOD TO KNOW</p><h2>Here to make it easy.</h2></div><div class="me-link-list">
+        <details><summary>How does delivery work? <span>＋</span></summary><p>Delivery fees and timing depend on the item and your location. This is a storefront concept, so checkout is a preview and no real order is placed.</p></details>
+        <details><summary>Can I keep finds for later? <span>＋</span></summary><p>Tap the little heart on anything you love. Your saved items stay in this page while you browse.</p></details>
+        <details><summary>Need a hand? <span>＋</span></summary><p>For this demo, there is no live customer support or payment service connected.</p></details>
+      </div></div>
+      <a class="me-back-link" href="#shop" data-view="home">← Back to the good shelf</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-symbol">g</span><span>good<span class="brand-light">goods</span></span><sup>®</sup></a><span>RETAIL / E-COMMERCE CONCEPT / 2026</span><span>Made for good days <b>✳</b></span></footer>
+
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <button class="bottom-link is-current" type="button" data-view="home"><span>⌂</span>Home</button>
+    <button class="bottom-link" type="button" data-view="discover"><span>⌕</span>Discover</button>
+    <button class="bottom-link" type="button" data-view="saved"><span>♡</span>Saved <i id="saved-nav-count">0</i></button>
+    <button class="bottom-link" type="button" data-open-bag><span>▱</span>Bag <i id="nav-cart-count">0</i></button>
+    <button class="bottom-link" type="button" data-view="me"><span>☺</span>Me</button>
+  </nav>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close product details">×</button>
+    <img id="dialog-image" src="" alt="">
+    <div class="dialog-content"><p class="section-kicker" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><strong class="dialog-price" id="dialog-price"></strong><button class="primary-button" type="button" id="dialog-add">Add to bag <span>↗</span></button></div>
+  </dialog>
+
+  <dialog class="bag-dialog" id="bag-dialog" aria-labelledby="bag-title">
+    <div class="bag-heading"><div><p class="section-kicker">THE GOOD STUFF</p><h2 id="bag-title">Your bag <span id="bag-title-count">(0)</span></h2></div><button class="dialog-close bag-close" type="button" data-close-dialog aria-label="Close bag">×</button></div>
+    <div class="bag-items" id="bag-items"></div>
+    <div class="bag-empty" id="bag-empty"><span>▱</span><h3>Room for something good.</h3><p>Your bag is taking a little breather.</p></div>
+    <div class="bag-summary" id="bag-summary" hidden><div><span>Subtotal</span><strong id="bag-subtotal"></strong></div><p>Delivery is calculated at checkout.</p><button class="primary-button" type="button" id="checkout-button">Continue to checkout <span>↗</span></button><small>Demo storefront — checkout does not place an order.</small></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
